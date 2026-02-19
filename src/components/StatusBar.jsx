@@ -1,7 +1,7 @@
 import React from 'react';
 import { BookOpen, Layout, Grid, Minus, Plus } from 'lucide-react';
 
-const StatusBar = ({ pageCount = 1, wordCount = 1205, zoom = 100 }) => {
+const StatusBar = ({ pageCount = 1, wordCount = 1205, zoom = 100, onZoomIn, onZoomOut }) => {
   return (
     <div className="h-6 bg-[#007AFF] text-white flex items-center justify-between px-2 text-[11px] font-medium select-none">
       {/* Left Info */}
@@ -26,7 +26,13 @@ const StatusBar = ({ pageCount = 1, wordCount = 1205, zoom = 100 }) => {
         </div>
 
         <div className="flex items-center gap-2 w-32">
-          <button className="hover:bg-white/20 p-0.5 rounded transition-colors">
+          <button
+            type="button"
+            className="hover:bg-white/20 p-0.5 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            onClick={onZoomOut}
+            disabled={zoom <= 50}
+            title="Zoom out"
+          >
             <Minus className="w-3 h-3" />
           </button>
           
@@ -34,7 +40,13 @@ const StatusBar = ({ pageCount = 1, wordCount = 1205, zoom = 100 }) => {
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-white rounded-full shadow-sm group-hover:scale-125 transition-transform"></div>
           </div>
           
-          <button className="hover:bg-white/20 p-0.5 rounded transition-colors">
+          <button
+            type="button"
+            className="hover:bg-white/20 p-0.5 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            onClick={onZoomIn}
+            disabled={zoom >= 200}
+            title="Zoom in"
+          >
             <Plus className="w-3 h-3" />
           </button>
           <span className="w-8 text-right">{zoom}%</span>
